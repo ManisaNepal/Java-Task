@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Student Subject Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+
+<h:body>
+    
+        <div class="container">
+            <h:form class="class-form">
+            <h2>Add Subject</h2>
+            <h:panelGrid columns="2" cellpadding="5" style="margin-bottom: 20px;">
+
+    <h:outputLabel for="name" value="Subject Name:" />
+    <p:inputText id="name" value="#{subjectBean.subject.name}" required="true" label="Subject Name"/>
+
+    <h:outputLabel for="class" value="Class:" />
+    <p:selectOneMenu id="class" value="#{subjectBean.subject.classEntity}"
+                     converter="classConverter" required="true" label="Class Name">
+        <f:selectItem itemLabel="--Select--" itemValue="#{null}" />
+        <f:selectItems value="#{subjectBean.classes}" var="c"
+                       itemLabel="#{c.name}" itemValue="#{c}" />
+    </p:selectOneMenu>
+
+    <h:outputLabel />
+    <p:commandButton value="Save Subject" action="#{subjectBean.saveSubject}" update="@form" />
+</h:panelGrid>
+
+
+
+            <br/>
+            <h2>Subjects List</h2>
+
+            <p:dataTable id="subjectTable" value="#{subjectBean.subjects}" var="s"
+                         paginator="true" rows="10" styleClass="table" >
+
+<!--                <p:column headerText="ID">
+                    <h:outputText value="#{s.id}" />
+                </p:column>-->
+
+                <p:column headerText="Subject">
+                    <h:outputText value="#{s.name}" />
+                </p:column>
+
+                <p:column headerText="Class">
+                    <h:outputText value="#{s.classEntity.name}" />
+                </p:column>
+
+                <p:column headerText="Actions" style="width: 250px;">
+                    <p:commandButton value="Edit" action="#{subjectBean.edit(s)}"
+                                     ajax="false" icon="pi pi-pencil" />
+                    <p:commandButton value="Delete" action="#{subjectBean.delete(s)}"
+                                     update="subjectTable" icon="pi pi-trash"
+                                     style="margin-left: 5px;"
+                                     onclick="return confirm('Delete this subject?')" />
+                </p:column>
+            </p:dataTable>
+            </h:form>
+        </div>
+    
+</h:body>
+</html>
+
